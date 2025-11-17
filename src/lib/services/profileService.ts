@@ -189,35 +189,30 @@ class ProfileService {
   static async getProfileMetrics(userId: string): Promise<ServiceResponse<ProfileMetrics>> {
     try {
 
+      const client = this.getClient()
+
       const [
         tracksResult,
         modulesResult,
-        streakResult,
         activeTracksResult,
-        toolsResult
+        toolsResult,
+        streakRpc
       ] = await Promise.all([
         // Total tracks user has access to
-        this.getClient()
+        client
           .from('user_tracks')
           .select('id')
           .eq('user_id', userId),
 
         // Completed modules
-        this.getClient()
+        client
           .from('user_module_progress')
           .select('id')
           .eq('user_id', userId)
           .eq('is_completed', true),
 
-        // Calculate streak days (using profiles table streak_days field)
-        this.getClient()
-          .from('profiles')
-          .select('streak_days')
-          .eq('id', userId)
-          .single(),
-
         // Active tracks (in progress)
-        this.getClient()
+        client
           .from('user_tracks')
           .select('id')
           .eq('user_id', userId)
@@ -225,17 +220,26 @@ class ProfileService {
           .lt('progress_percentage', 100),
 
         // Favorite tools
-        this.getClient()
+        client
           .from('user_tools')
           .select('id')
           .eq('user_id', userId)
-          .eq('is_favorite', true)
+          .eq('is_favorite', true),
+
+        // Streak days via RPC
+        client.rpc('get_user_streak_days', { p_user_id: userId })
       ])
+
+      if (streakRpc.error) {
+        console.error('Streak RPC error:', streakRpc.error)
+      }
+
+      const streakDays = streakRpc.data ?? 0
 
       const metrics: ProfileMetrics = {
         total_tracks: tracksResult.data?.length || 0,
         completed_modules: modulesResult.data?.length || 0,
-        streak_days: streakResult.data?.streak_days || 0,
+        streak_days: Number(streakDays) || 0,
         active_tracks: activeTracksResult.data?.length || 0,
         favorite_tools: toolsResult.data?.length || 0
       }
@@ -465,19 +469,45 @@ class ProfileService {
    */
   static async getNextActionRecommendation(userId: string): Promise<ServiceResponse<NextActionRecommendation>> {
     try {
-      console.debug('Generating next action recommendation for', userId)
+      const client = this.getClient()
 
-      // This would typically use AI/ML or rule-based system
-      // For now, return a mock recommendation
+      const { data, error } = await client.rpc('get_next_action_recommendation', {
+        p_user_id: userId
+      })
+
+      if (error) {
+        console.error('Next action recommendation error:', error)
+        return {
+          success: false,
+          error: error.message || 'Erro ao carregar recomendação'
+        }
+      }
+
+      if (!data) {
+        return {
+          success: true,
+          data: {
+            id: userId,
+            title: 'Explore novas trilhas',
+            description: 'Você ainda não iniciou nenhuma trilha ou concluiu todas. Explore nossa biblioteca e escolha o próximo passo da sua jornada.',
+            action_text: 'Explorar trilhas',
+            action_url: '/tracks',
+            priority: 'medium',
+            category: 'discovery',
+            created_at: new Date()
+          }
+        }
+      }
+
       const recommendation: NextActionRecommendation = {
-        id: '1',
-        title: 'Sua Próxima Jogada',
-        description: 'Notei que você dominou IA Generativa. Para elevar seu jogo, a técnica de prompt engineering avançado é o passo lógico para seus roteiros.',
-        action_text: 'Aprender esta Técnica',
-        action_url: '/tracks/prompt-engineering-avancado',
-        priority: 'high',
-        category: 'skill-progression',
-        created_at: new Date()
+        id: data.id || data.module_id || data.track_id,
+        title: data.title || 'Continuar sua jornada',
+        description: data.description || 'Retome sua trilha favorita e avance para o próximo módulo.',
+        action_text: data.action_text || 'Continuar trilha',
+        action_url: data.action_url || `/tracks/${data.track_id}`,
+        priority: (data.priority || 'high') as 'low' | 'medium' | 'high',
+        category: data.category || 'learning-progression',
+        created_at: data.created_at ? new Date(data.created_at) : new Date()
       }
 
       return { success: true, data: recommendation }

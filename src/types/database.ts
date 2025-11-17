@@ -1,5 +1,5 @@
 // Minimal Supabase Database types used for typing the JS client
-// Derived from context/Supabase/schema/*.sql
+// Derived from supabase/migrations/*.sql
 
 export type Json =
   | string

@@ -18,6 +18,7 @@ import { cn } from '@/lib/utils'
 
 export default function ProfileHeader({
   profile,
+  metrics,
   editingField,
   onEditField,
   onSaveField,
@@ -112,6 +113,10 @@ export default function ProfileHeader({
   // Get level info with safe fallback
   const levelKey = (profile.level as keyof typeof PROFILE_LEVELS) || 'Explorador'
   const levelInfo = PROFILE_LEVELS[levelKey]
+
+  const activeTracks = metrics?.active_tracks ?? profile.total_tracks ?? 0
+  const completedModules = metrics?.completed_modules ?? profile.completed_modules ?? 0
+  const streakDays = metrics?.streak_days ?? profile.streak_days ?? 0
 
   return (
     <section
@@ -211,13 +216,13 @@ export default function ProfileHeader({
         {/* Metrics Pills */}
         <div className="mb-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
           <MetricPill icon={<Navigation className="h-4 w-4" />}>
-            {profile.total_tracks || 0} Trilhas Ativas
+            {activeTracks} Trilhas Ativas
           </MetricPill>
           <MetricPill icon={<Award className="h-4 w-4" />}>
-            {profile.completed_modules || 0} Módulos Concluídos
+            {completedModules} Módulos Concluídos
           </MetricPill>
           <MetricPill icon={<Flame className="h-4 w-4" />}>
-            Streak: {profile.streak_days || 0} Dias
+            Streak: {streakDays} Dias
           </MetricPill>
         </div>
 

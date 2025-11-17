@@ -26,12 +26,12 @@
      - Install Command: `npm install`
 
 3. **Environment Variables:**
-   Add these environment variables in Vercel Dashboard:
-   
+   Configure-os no dashboard da Vercel (Production):
    ```
-   NEXT_PUBLIC_SUPABASE_URL=https://gugfvihfkimixnetcayg.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1Z2Z2aWhma2ltaXhuZXRjYXlnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY4MjI5NzksImV4cCI6MjA3MjM5ODk3OX0.fecCcb_4B5vjk22J35mkxdAGVHlKYVb-Fr8kLYKiqSY
-   SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd1Z2Z2aWhma2ltaXhuZXRjYXlnIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1NjgyMjk3OSwiZXhwIjoyMDcyMzk4OTc5fQ._5KdX3of3C55gEJk1dbeqoKRCUaq4PYPmb7yrc0qDWg
+   NEXT_PUBLIC_SUPABASE_URL=https://<your-project>.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+   SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+   ADMIN_API_TOKEN=prod-admin-token
    NODE_ENV=production
    ```
 

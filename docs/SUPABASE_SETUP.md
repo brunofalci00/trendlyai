@@ -1,147 +1,73 @@
-# 🚀 Supabase Integration Setup - Phase 1 Complete
+﻿# 📦 Supabase Setup
 
-## ✅ What Has Been Configured
-
-### 📦 **Dependencies Installed**
-
-**Frontend:**
-- `@supabase/supabase-js@2.57.0` - Main Supabase client
-- `@supabase/auth-ui-react@0.4.7` - Pre-built auth UI components  
-- `@supabase/auth-ui-shared@0.1.8` - Shared auth utilities
-
-**Backend:**
-- `supabase>=2.18.1` - Python Supabase client
-- `python-jose[cryptography]>=3.5.0` - JWT token handling
-
-### 🔧 **Environment Variables**
-
-**Frontend (`.env`):**
-```env
-REACT_APP_SUPABASE_URL=https://gugfvihfkimixnetcayg.supabase.co
-REACT_APP_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-```
-
-**Backend (`.env`):**
-```env
-SUPABASE_URL=https://gugfvihfkimixnetcayg.supabase.co
-SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-SUPABASE_JWT_SECRET=DBTYA+29HFM4eOKlSFuQ5QEFldeu4cpruOfy+4qHiH7E...
-```
-
-### 📁 **Files Created**
-
-1. **`/apps/legacy-frontend/src/lib/supabase.js`** - Supabase client configuration
-2. **`/apps/legacy-frontend/src/contexts/AuthContext.js`** - Authentication context
-3. **`/backend/supabase_client.py`** - Backend Supabase client
-4. **`/backend/auth_middleware.py`** - Authentication middleware
-5. **`/database_schema.sql`** - Complete database schema
-6. **`/test_supabase_connection.py`** - Connection test script
-
-### 🗄️ **Database Schema Design**
-
-**Tables Created:**
-- ✅ `profiles` - User profiles with RLS
-- ✅ `conversations` - Chat conversations  
-- ✅ `conversation_participants` - Chat participants
-- ✅ `messages` - Chat messages with real-time support
-- ✅ `tracks` - Learning tracks/courses
-- ✅ `user_tracks` - User progress tracking
-- ✅ `tools` - Available tools
-- ✅ `user_tools` - User tool preferences/favorites
-
-**Key Features:**
-- 🔒 Row Level Security (RLS) on all tables
-- 🔄 Automated timestamp updates
-- 🔗 Proper foreign key relationships
-- 📊 Optimized indexes for performance
-- 🎯 Business logic functions
-
-## 📋 **Next Steps Required**
-
-### 1. **Create Database Schema**
-Run the SQL from `database_schema.sql` in your Supabase dashboard:
-- Go to https://gugfvihfkimixnetcayg.supabase.co/project/sql
-- Copy and paste the contents of `database_schema.sql`
-- Execute the SQL
-
-### 2. **Create Storage Buckets**
-In Supabase dashboard, create these buckets:
-- `avatars` (public) - User profile pictures
-- `attachments` (public) - Chat attachments  
-- `content` (public) - General content files
-
-### 3. **Enable Realtime**
-In Supabase dashboard, enable realtime for:
-- `messages` table
-- `conversations` table
-- `profiles` table
-
-### 4. **Test Configuration**
-```bash
-cd /app
-python test_supabase_connection.py
-```
-
-## 🔄 **Migration Path from Current System**
-
-### From MongoDB to PostgreSQL:
-- User data: MongoDB → `profiles` table
-- Chat data: Local state → `conversations` + `messages` tables
-- Preferences: localStorage → `profiles.preferences` JSONB
-
-### From localStorage to Supabase Auth:
-- Authentication state management
-- Session persistence
-- Automatic profile creation
-
-### From Mock Data to Real Data:
-- Tracks: Static data → `tracks` table
-- Tools: Static data → `tools` table
-- User progress: Mock → `user_tracks` table
-
-## 🧪 **Testing Status**
-
-- ✅ Environment variables configured
-- ✅ Supabase connection established  
-- ✅ Client configurations created
-- ✅ Authentication context implemented
-- ⏳ Database schema (needs to be applied)
-- ⏳ Storage buckets (need to be created)
-- ⏳ Realtime subscriptions (need to be enabled)
-
-## 🎯 **Ready for Phase 2**
-
-The foundation is complete! We can now proceed to:
-
-**Phase 2: Authentication System Implementation**
-- Migrate LoginPage to use Supabase Auth
-- Migrate SignUpPage to use Supabase Auth  
-- Implement password reset functionality
-- Create user profile management
-
-**Files Ready to Migrate:**
-- `LoginPage.js` - Replace localStorage with Supabase Auth
-- `SignUpPage.js` - Replace simulation with real signup
-- `ForgotPasswordPage.js` - Connect to Supabase reset
-- `ProfilePage.js` - Connect to real user data
-
-## 🔍 **Configuration Validation**
-
-Run this to validate the setup:
-```bash
-# Test Supabase connection
-python test_supabase_connection.py
-
-# Check environment variables
-echo $REACT_APP_SUPABASE_URL
-echo $SUPABASE_URL
-
-# Verify dependencies
-cd frontend && yarn list @supabase/supabase-js
-cd backend && pip show supabase
-```
+Atualização 2025: o front-end legados (CRA) e o backend em FastAPI/Mongo foram removidos. Toda a integração com Supabase acontece dentro da PWA em `src/`. Use este guia para preparar o ambiente local e aplicar o schema com segurança.
 
 ---
 
-**🎉 Phase 1 Complete! Ready to proceed with Phase 2 - Authentication System Implementation.**
+## Dependências já instaladas
+- `@supabase/supabase-js@^2.57.4`
+- `@supabase/auth-helpers-nextjs@^0.10.0`
+- `@supabase/ssr`, `@supabase/auth-ui-react`, `@supabase/auth-ui-shared`
+- Tipagens em `src/types/database.ts`
+
+## Variáveis de ambiente (`.env.local`)
+```env
+NEXT_PUBLIC_SUPABASE_URL=placeholder-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=placeholder-anon-key
+SUPABASE_SERVICE_ROLE_KEY=placeholder-service-role
+ADMIN_API_TOKEN=dev-admin-token
+
+# Flags de mock (para desenvolvimento)
+NEXT_PUBLIC_USE_MOCK_SUBSCRIPTION=true
+NEXT_PUBLIC_MOCK_SUBSCRIPTION_SCENARIO=active
+NEXT_PUBLIC_USE_MOCK_HELP=true
+NEXT_PUBLIC_MOCK_HELP_SCENARIO=default
+```
+> **Produção (Vercel):** defina `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` e demais segredos apenas nas envs do projeto.
+
+## Arquivos relevantes no front-end
+| Arquivo | Função |
+| --- | --- |
+| `src/lib/supabase.ts` | Cliente público (anon key) usado no app |
+| `src/lib/supabase-admin.ts` | Cliente server-side com service role |
+| `src/app/api/auth/admin/route.ts` | Endpoint protegido por `ADMIN_API_TOKEN` para utilidades admin |
+| `src/app/test-supabase/page.tsx` | Página de diagnóstico que confirma conexão |
+| `src/contexts/AuthContext.tsx` | Provider que lida com sessão Supabase |
+
+## Schema e dados
+O schema oficial e arquivos seed estão em `supabase/migrations` e `supabase/seed`. Aplique na ordem:
+1. `create_extensions.sql`
+2. `create_tables.sql`
+3. `functions_and_triggers.sql`
+4. `policies_and_rls.sql`
+5. `buckets_setup_safe.sql`
+6. `seed_data.sql`
+
+> Rodar: abra o editor SQL do Supabase, cole cada arquivo e execute em sequência. Evite scripts locais com credenciais embutidas.
+
+### Buckets recomendados
+- `avatars` – público para fotos de perfil
+- `attachments` – público para uploads de chat
+- `content` – assets gerais
+
+## Testes rápidos
+1. Suba o dev server: `npm run dev`.
+2. Rode o smoke: `npm run smoke:dev [baseURL]`.
+3. Abra `/test-supabase` para confirmar que a API responde (mesmo com dados mockados).
+4. Para fluxos UI básicos, execute `npx playwright test` (usa `PLAYWRIGHT_BASE_URL`, default `http://localhost:3000`).
+
+## Migração / sincronização de dados
+- **Chats** → `conversations`, `conversation_participants`, `messages`.
+- **Ferramentas e trilhas** → tabelas `tools`, `tracks`, `user_tools`, `user_tracks`.
+- **Perfis** → `profiles` (criados automaticamente via trigger `handle_new_user`).
+- O mock atual vive em `src/lib/mockData`. Use feature flags para ligar/desligar conforme os dados reais entram.
+
+## Checklist antes de subir para produção
+- [ ] `.env.local` preenchido e testado.
+- [ ] Schema aplicado na ordem acima.
+- [ ] Buckets criados no Supabase Storage.
+- [ ] `npm run lint` e `npx tsc --noEmit` sem erros.
+- [ ] `npm run smoke:dev` passa com server rodando.
+- [ ] Rotas protegidas verificadas (login → dashboard).
+
+Mantemos este arquivo como fonte de verdade para Supabase. Se precisar recuperar a versão antiga (CRA/Python), consulte o histórico git antes do cleanup de março/2025.***

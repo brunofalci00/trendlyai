@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import { CheckCircle2, XCircle, Loader } from 'lucide-react'
 import { useProfile } from '../../hooks/useProfile'
@@ -21,6 +21,7 @@ export default function ProfileContent() {
   const { user, loading: authLoading } = useAuth()
   const {
     profile,
+    metrics,
     nextAction,
     arsenalData,
     referralInfo,
@@ -163,18 +164,20 @@ export default function ProfileContent() {
       )}
 
       {/* Main Content */}
-      <div className="relative z-10 pt-20 pb-24 sm:pt-24">
+      <div className="relative z-10 pt-28 pb-24 sm:pt-32">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
           {/* Profile Header */}
           <ProfileHeader
             profile={profile as any}
+            metrics={metrics ?? undefined}
             editingField={editingField}
             onEditField={setEditingField}
             onSaveField={saveField}
             onAvatarUpload={uploadAvatar}
             isUploading={profileUploading}
             isSaving={profileSaving}
+            className="mt-4 sm:mt-0"
           />
 
           {/* Next Action Card */}
@@ -182,8 +185,8 @@ export default function ProfileContent() {
             <NextActionCard 
               recommendation={nextAction}
               onActionClick={() => {
-                console.log('Next action clicked')
-                // Could trigger analytics or profile update here
+                const target = nextAction.action_url ?? '/tracks'
+                router.push(target)
               }}
             />
           )}

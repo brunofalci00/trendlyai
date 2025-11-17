@@ -309,23 +309,35 @@ export class TrackService {
 
   static async toggleFavoriteTrack(userId: string, trackId: string): Promise<boolean> {
     try {
-      const { data: current } = await supabase
+      const { data: rows, error: selectError } = await supabase
         .from('user_tracks')
-        .select('is_favorite')
+        .select('id,is_favorite,started_at,updated_at')
         .eq('user_id', userId)
         .eq('track_id', trackId)
-        .single()
+        .order('updated_at', { ascending: false })
+        .limit(1)
 
-      const newFavoriteStatus = !(current as any)?.is_favorite
+      if (selectError && (selectError as any).code !== 'PGRST116') {
+        throw selectError
+      }
+
+      const current = Array.isArray(rows) && rows.length > 0 ? rows[0] : null
+      const newFavoriteStatus = !(current?.is_favorite ?? false)
+
+      const payload: any = {
+        user_id: userId,
+        track_id: trackId,
+        is_favorite: newFavoriteStatus,
+        updated_at: new Date().toISOString(),
+      }
+
+      if (!current?.started_at) {
+        payload.started_at = new Date().toISOString()
+      }
 
       const { error } = await (supabase
         .from('user_tracks') as any)
-        .upsert({
-          user_id: userId,
-          track_id: trackId,
-          is_favorite: newFavoriteStatus,
-          started_at: new Date().toISOString()
-        })
+        .upsert(payload, { onConflict: 'user_id,track_id' })
 
       if (error) throw error
 

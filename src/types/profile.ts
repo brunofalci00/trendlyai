@@ -79,6 +79,7 @@ export interface NextActionRecommendation {
 
 export interface ProfileHeaderProps {
   profile: UserProfile
+  metrics?: ProfileMetrics
   editingField: string | null
   onEditField: (field: string | null) => void
   onSaveField: (field: string, value: string) => Promise<boolean>

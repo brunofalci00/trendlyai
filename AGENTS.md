@@ -32,8 +32,8 @@ This file documents how to set up, run, validate, and contribute to the TrendlyA
 - This checks `/`, `/api/auth/admin` (GET), and `/test-supabase` for 200 responses.
 
 ## Testes
-- JS tests: not configured yet. For now, validate by smoke testing key flows (auth, onboarding, dashboard) and the `/test-supabase` page.
-- Python backend (opcional, não usado na Vercel): veja `apps/python-api/requirements.txt` e `apps/python-api/server.py`.
+- JS tests: ainda mínimos. Priorize o smoke (`npm run smoke:dev`), fluxos principais (auth, onboarding, dashboard) e a página `/test-supabase`.
+- Playwright: `npx playwright test` cobre cenários básicos de header (ver `tests/playwright`).
 
 ## Lint
 - ESLint: `npm run lint` (uses Next ESLint). Current warnings exist and are acceptable for dev.
@@ -55,9 +55,10 @@ This file documents how to set up, run, validate, and contribute to the TrendlyA
 - You can override via `NEXT_PUBLIC_SUPABASE_HOST` if needed.
 
 ## Repo Notes
-- `docs/` agrupa os guias e análises que antes ficavam soltos na raiz.
-- SPA legada (Create React App) agora está em `apps/legacy-frontend/`.
-- Backend Python opcional movido para `apps/python-api/`.
+- `docs/` concentra guias, contextos e templates (`docs/context/*` para especificações, `docs/templates/*` para modelos reutilizáveis).
+- Schemas estão em `supabase/migrations` e arquivos seed em `supabase/seed`.
+- A SPA legada em Create React App foi arquivada (removida em março/2025). Recupere pelo histórico git se realmente precisar.
+- O backend Python experimental também foi removido; concentre integrações server-side no Next.js/Supabase.
 
 ## MCP Setup (Codex CLI)
 - Project includes `.codexconfig.toml` configured for the `ref-tools` MCP.

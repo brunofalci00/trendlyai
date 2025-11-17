@@ -33,6 +33,8 @@ const extractCategories = (tracks: Track[]): string[] => {
 export default function TracksPage() {
   const router = useRouter()
   const { currentBackground } = useBackground()
+
+  const [backgroundAttachment, setBackgroundAttachment] = useState<'scroll' | 'fixed'>('scroll')
   const { isAuthenticated } = useAuth()
   
   // Use the custom tracks hook
@@ -181,25 +183,36 @@ export default function TracksPage() {
     return allCategories.slice(0, 5)
   }, [allCategories])
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const mediaQuery = window.matchMedia('(min-width: 1024px)')
+    const update = () => setBackgroundAttachment(mediaQuery.matches ? 'fixed' : 'scroll')
+
+    update()
+    mediaQuery.addEventListener('change', update)
+    return () => mediaQuery.removeEventListener('change', update)
+  }, [])
+
   const backgroundStyle = currentBackground?.value
     ? {
         backgroundImage: `url('${currentBackground.value}?w=1920&q=80')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed' as const
+        backgroundAttachment
       }
     : {
         backgroundColor: '#04060f',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed' as const
+        backgroundAttachment
       }
 
   return (
     <div 
-      className="relative min-h-screen pt-24 px-4 text-white"
+      className="relative min-h-screen pb-24 pt-24 px-4 text-white"
       style={backgroundStyle}
     >
       <BackgroundOverlay position="fixed" className="pointer-events-none from-black/70 via-black/30 to-transparent" />
@@ -245,7 +258,7 @@ export default function TracksPage() {
             <select
               value={filters.sort}
               onChange={(e) => updateFilter('sort', e.target.value as 'top' | 'recent')}
-              className="w-full px-4 py-3 pr-10 rounded-xl backdrop-blur-[20px] bg-white/10 text-white appearance-none cursor-pointer border border-transparent focus-visible:outline-none focus-visible:border-white/30 transition-all shadow-[0_12px_34px_rgba(8,10,20,0.35)]"
+              className="w-full px-4 py-3 pr-10 rounded-xl backdrop-blur-[20px] bg-white/10 text-white appearance-none cursor-pointer border border-transparent focus:outline-none focus-visible:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-transparent hover:bg-white/15 transition-all shadow-[0_12px_34px_rgba(8,10,20,0.35)]"
             >
               <option value="top" className="bg-gray-800">Mais relevantes</option>
               <option value="recent" className="bg-gray-800">Mais recentes</option>
