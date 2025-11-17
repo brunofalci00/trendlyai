@@ -463,8 +463,8 @@ export default function OnboardingPage() {
                 className="flex-grow w-full flex flex-col items-center justify-start min-h-0 py-4 sm:py-6 lg:py-10"
                 variants={MOTION_CONSTANTS.VARIANTS.slideUp as any}
               >
-                <div id="themes-gallery" className="w-full max-w-5xl hide-scrollbar overflow-x-auto pb-6 sm:pb-8 lg:overflow-visible lg:pb-0 lg:mx-auto lg:mt-4">
-                  <ol id="themes-track" className="flex items-center gap-6 lg:grid lg:grid-cols-4 lg:gap-10 lg:gap-y-12 lg:max-w-none lg:px-6">
+                <div id="themes-gallery" className="w-full max-w-full hide-scrollbar overflow-x-auto pb-6 sm:pb-8 lg:overflow-visible lg:pb-0 lg:mx-auto lg:mt-4">
+                  <ol id="themes-track" className="flex items-center gap-6 lg:grid lg:grid-cols-6 lg:gap-6 lg:gap-y-10 lg:max-w-none lg:px-6">
                     {THEMES.map((theme, index) => (
                       <ThemeSphere
                         key={theme.id}
